@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Núcleo Infinito — Retorno da autorização Instagram</title>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px;">
+  <h1>Autorização recebida</h1>
+  <p>Copie o código abaixo e informe a quem estiver concluindo a integração. Esta página não envia nem armazena nada — só exibe o que a Meta devolveu na URL.</p>
+  <p><strong>Código (parâmetro "code"):</strong></p>
+  <pre id="code" style="background:#f0f0f0; padding:12px; word-break:break-all;"></pre>
+  <p><strong>Erro (se houver):</strong></p>
+  <pre id="error" style="background:#fff0f0; padding:12px; word-break:break-all;"></pre>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('code').textContent = params.get('code') || '(nenhum)';
+    document.getElementById('error').textContent = params.get('error_description') || params.get('error') || '(nenhum)';
+  </script>
+</body>
+</html>
